@@ -1,13 +1,7 @@
-# Репозитории и интеграции
+# intro-profession
 
-Практика по Git, веткам и REST API. Ноутбук `rest_api_demo.ipynb` запрашивает фильм через OMDb и выводит отдельные поля JSON.
+Ноутбук `rest_api_demo.ipynb` ищет фильм через OMDb API, показывает ответ JSON и выводит название, год, жанр, режиссёра, рейтинг и актёров.
 
-## Запуск
+Для запуска нужен ключ [OMDb](https://www.omdbapi.com/apikey.aspx). Создайте окружение командой `python3 -m venv .venv`, установите библиотеки командой `.venv/bin/python -m pip install requests ipykernel`, затем откройте ноутбук и выберите ядро `.venv`.
 
-1. Получите личный API-ключ на [OMDb API](https://www.omdbapi.com/apikey.aspx).
-2. Создайте окружение и установите зависимости: `python3 -m venv .venv`, затем `.venv/bin/python -m pip install -r requirements.txt`.
-3. Откройте ноутбук в VS Code и выберите ядро `.venv`.
-4. В `master` ключ вводится скрыто через `getpass`. В `env-feature` создайте локальный `.env` по образцу `.env.example`.
-5. Выполните ячейки сверху вниз. Для новой попытки перезапустите ядро.
-
-Ветка `movie-output-feature` добавляет вывод актёров и объединяется с `master`. Ветка `env-feature` хранит вариант с чтением ключа из `.env` и остаётся отдельной.
+В `master` ключ вводится при запуске. Изменение с выводом актёров сделано в `movie-output-feature` и влито в `master`. В `env-feature` ключ читается из локального файла `.env` в формате `OMDB_API_KEY=ваш_ключ`. Для этого установите `.venv/bin/python -m pip install python-dotenv`. Файл `.env` исключён из Git.
